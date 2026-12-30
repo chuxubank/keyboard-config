@@ -11,6 +11,24 @@
 Converted from the previous Lily58 setup to the Silakka54 split layout with new shields,
 keymap, and keymap-drawer config.
 
+*** Keys
+Hold =B= for Globe or =N= for right Command. Tap either for its letter.
+While holding =B=, use =H J K L= for left, down, up and right. Combine two
+directions for a corner. Space maximizes and Enter centers with Loop's
+default shortcuts.
+
+Hold the inner left thumb key for Function. The top letter row sends F1–F10,
+the home row sends F11–F20 and =Z X C V= send F21–F24. Holding Function
+first and then holding =B= for 1.5 seconds clears the current Bluetooth pairing.
+
+The right thumb keys are Enter, Space and Nav, from inside to outside.
+Hold Enter for symbols. Use =W E= for brackets, =S D= for parentheses,
+=X C= for braces and =F G= for angle brackets.
+
+Hold Nav for WASD arrows and the right-hand keypad. The decimal is on =H=.
+=Z X C V B= undo, cut, copy, paste and redo. To lock NavPad, hold Function
+and tap Nav. Tap Nav again to unlock.
+
 *** Flashing
 Download the left and right =.uf2= files from a
 [[https://github.com/chuxubank/keyboard-config/releases][release]].

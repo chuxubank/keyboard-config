@@ -8,7 +8,11 @@
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/outputs.h>
 
-#define MO_TOG(layer) &mo_tog layer layer
+#define NAV 1
+#define SYMBOL 2
+#define FUNCTION 3
+#define LOOP 4
+
 #define BT_TOG(number) &bt_tog number number
 
 &gresc {
@@ -18,6 +22,20 @@
 
 / {
     macros {
+        globe: globe {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo LOOP &kp GLOBE>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &kp GLOBE &mo LOOP>;
+        };
+        clear_profile: clear_profile {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_CLR>;
+        };
         bt_s: bt_select {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -50,12 +68,20 @@
             bindings = <&kp BSPC>, <&kp DEL>;
             mods = <(MOD_RSFT)>;
         };
-        mo_tog: behavior_mo_tog {
+        globe_tap: globe_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "hold-preferred";
+            flavor = "balanced";
             tapping-term-ms = <200>;
-            bindings = <&mo>, <&tog>;
+            bindings = <&globe>, <&kp>;
+            display-name = "Globe-Tap";
+        };
+        hold_clear: hold_clear {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1500>;
+            bindings = <&clear_profile>, <&none>;
         };
         bt_tog: behavior_bluetooth_tog {
             compatible = "zmk,behavior-hold-tap";
@@ -75,56 +101,59 @@
 // |  TAB  |  Q  |  W  |  E   |  R   |  T   |           |  Y   |  U   |  I   |  O   |   P   |  BSPC |
 // |  CTRL |  A  |  S  |  D   |  F   |  G   |           |  H   |  J   |  K   |  L   |   ;   |   '   |
 // | SHIFT |  Z  |  X  |  C   |  V   |  B   |           |  N   |  M   |  ,   |  .   |   /   | SHIFT |
-//                     | ALT  | GUI  | LOWER|           | ENTER| SPACE| RAISE|
+//                                   |Globe |           | RGUI | (hold)
+//                     | ALT  | GUI  | Func |           | ENTER| SPACE| Nav  |
+//                                                      |Symbol| (hold)
             bindings = <
-&gresc    &kp N1 &kp N2 &kp N3   &kp N4   &kp N5        &kp N6    &kp N7          &kp N8    &kp N9  &kp N0   &kp MINUS
-&capstab  &kp Q  &kp W  &kp E    &kp R    &kp T         &kp Y     &kp U           &kp I     &kp O   &kp P    &delbs
-&kp LCTRL &kp A  &kp S  &kp D    &kp F    &kp G         &kp H     &kp J           &kp K     &kp L   &kp SEMI &kp SQT
-&kp LSHFT &kp Z  &kp X  &kp C    &kp V    &kp B         &kp N     &kp M           &kp COMMA &kp DOT &kp FSLH &kp RSHFT
-                        &kp LALT &kp LGUI &mo 1         &lt 2 RET &bmt RGUI SPACE MO_TOG(3)
-            >;
-        };
-
-        function_layer {
-            display-name = "Function";
-            bindings = <
-&out OUT_TOG      BT_TOG(0) BT_TOG(1) BT_TOG(2) BT_TOG(3) BT_TOG(4)     &kp C_BRI_AUTO &kp C_BRI_DN &kp C_BRI_UP &kp C_PREV &kp C_NEXT &kp C_PP
-&ext_power EP_ON  &kp F1    &kp F2    &kp F3    &kp F4    &kp F5        &kp F6         &kp F7       &kp F8       &kp F9     &kp F10  &kp C_VOL_UP
-&ext_power EP_OFF &kp F11   &kp F12   &kp F13   &kp F14   &kp F15       &kp F16        &kp F17      &kp F18      &kp F19    &kp F20  &kp C_VOL_DN
-&ext_power EP_TOG &kp F21   &kp F22   &kp F23   &kp F24   &bt BT_CLR    &trans         &trans       &trans       &trans     &trans   &kp C_MUTE
-                                      &trans    &trans    &trans        &trans         &trans       &trans
-            >;
-        };
-
-        symbol_layer {
-            display-name = "Symbol";
-            bindings = <
-&kp GRAVE &trans &trans   &trans   &trans   &trans        &trans &trans    &trans    &trans   &trans &trans
-&trans    &trans &kp LBKT &kp RBKT &trans   &trans        &trans &kp UNDER &kp PLUS  &kp PIPE &trans &trans
-&trans    &trans &kp LBRC &kp RBRC &kp LPAR &kp RPAR      &trans &kp MINUS &kp EQUAL &kp BSLH &trans &trans
-&trans    &trans &trans   &trans   &trans   &trans        &trans &trans    &trans    &trans   &trans &trans
-                          &trans   &trans   &trans        &trans &trans    &trans
+&gresc    &kp N1 &kp N2 &kp N3   &kp N4   &kp N5             &kp N6         &kp N7    &kp N8    &kp N9  &kp N0   &kp MINUS
+&capstab  &kp Q  &kp W  &kp E    &kp R    &kp T              &kp Y          &kp U     &kp I     &kp O   &kp P    &delbs
+&kp LCTRL &kp A  &kp S  &kp D    &kp F    &kp G              &kp H          &kp J     &kp K     &kp L   &kp SEMI &kp SQT
+&kp LSHFT &kp Z  &kp X  &kp C    &kp V    &globe_tap 0 B     &bmt RGUI N    &kp M     &kp COMMA &kp DOT &kp FSLH &kp RSHFT
+                        &kp LALT &kp LGUI &mo FUNCTION       &lt SYMBOL RET &kp SPACE &mo NAV
             >;
         };
 
         navigation_keypad_layer {
             display-name = "NavPad";
             bindings = <
-&trans    &trans   &trans    &trans    &trans &trans    &trans    &kp KP_NLCK &kp KP_DIVIDE &kp KP_MULTIPLY &kp KP_MINUS &trans
-&kp PG_UP &kp HOME &kp UP    &kp END   &trans &trans    &trans    &kp KP_N7   &kp KP_N8     &kp KP_N9       &kp KP_PLUS  &trans
-&kp PG_DN &kp LEFT &kp DOWN  &kp RIGHT &trans &trans    &trans    &kp KP_N4   &kp KP_N5     &kp KP_N6       &kp KP_PLUS  &trans
-&trans    &trans   &kp K_APP &trans    &trans &trans    &kp KP_N0 &kp KP_N1   &kp KP_N2     &kp KP_N3       &kp KP_ENTER &trans
-                             &trans    &trans &trans    &trans    &kp KP_DOT  &trans
+&trans    &trans    &trans    &trans    &trans    &trans           &trans     &kp KP_NLCK &kp KP_DIVIDE &kp KP_MULTIPLY &kp KP_MINUS &trans
+&kp PG_UP &kp HOME  &kp UP    &kp END   &kp DEL   &kp BSPC         &trans     &kp KP_N7   &kp KP_N8     &kp KP_N9       &kp KP_PLUS  &trans
+&trans    &kp LEFT  &kp DOWN  &kp RIGHT &kp PG_DN &kp K_APP        &kp KP_DOT &kp KP_N4   &kp KP_N5     &kp KP_N6       &kp KP_PLUS  &trans
+&trans    &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z))    &kp KP_N0  &kp KP_N1   &kp KP_N2     &kp KP_N3       &kp KP_ENTER &trans
+                              &trans    &trans    &trans           &kp RET    &trans      &tog NAV
             >;
         };
 
-        placeholder {
+        symbol_layer {
+            display-name = "Symbol";
             bindings = <
-&trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-                     &trans &trans &trans   &trans &trans &trans
+&kp TILDE &kp EXCL &kp AT   &kp HASH &kp DLLR &kp PRCNT    &kp CARET &kp AMPS  &kp STAR  &kp LPAR &kp RPAR  &kp UNDER
+&kp GRAVE &kp EXCL &kp LBKT &kp RBKT &kp AMPS &kp PIPE     &kp CARET &kp UNDER &kp PLUS  &kp PIPE &kp COLON &kp BSPC
+&trans    &kp AT   &kp LPAR &kp RPAR &kp LT   &kp GT       &kp STAR  &kp MINUS &kp EQUAL &kp BSLH &kp SEMI  &kp DQT
+&trans    &kp HASH &kp LBRC &kp RBRC &kp DLLR &kp PRCNT    &kp TILDE &kp FSLH  &kp COMMA &kp DOT  &kp QMARK &trans
+                            &trans   &trans   &trans       &trans    &trans    &trans
+            >;
+        };
+
+        function_layer {
+            display-name = "Function";
+            bindings = <
+&out OUT_TOG      BT_TOG(0) BT_TOG(1) BT_TOG(2) BT_TOG(3) BT_TOG(4)         &kp C_BRI_AUTO &kp C_BRI_DN &kp C_BRI_UP &kp C_PREV &kp C_NEXT &kp C_PP
+&ext_power EP_ON  &kp F1    &kp F2    &kp F3    &kp F4    &kp F5            &kp F6         &kp F7       &kp F8       &kp F9     &kp F10    &kp C_VOL_UP
+&ext_power EP_OFF &kp F11   &kp F12   &kp F13   &kp F14   &kp F15           &kp F16        &kp F17      &kp F18      &kp F19    &kp F20    &kp C_VOL_DN
+&ext_power EP_TOG &kp F21   &kp F22   &kp F23   &kp F24   &hold_clear 0 0   &trans         &trans       &trans       &trans     &trans     &kp C_MUTE
+                                      &trans    &trans    &trans            &trans         &trans       &tog NAV
+            >;
+        };
+
+        loop_layer {
+            display-name = "Loop";
+            bindings = <
+&trans &trans &trans &trans &trans &trans    &trans   &trans   &trans &trans    &trans &trans
+&trans &trans &trans &trans &trans &trans    &trans   &trans   &trans &trans    &trans &trans
+&trans &trans &trans &trans &trans &trans    &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
+&trans &trans &trans &trans &trans &trans    &trans   &trans   &trans &trans    &trans &trans
+                     &trans &trans &trans    &kp RET  &trans   &trans
             >;
         };
     };
