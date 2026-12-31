@@ -80,12 +80,12 @@ layers:
   - KP 9
   - KP PLUS
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - PG DN
   - LEFT
   - DOWN
   - RIGHT
-  - PG DN
-  - APP
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - KP DOT
   - KP 4
   - KP 5
@@ -93,11 +93,11 @@ layers:
   - KP PLUS
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Gui+Z
-  - Gui+X
-  - Gui+C
-  - Gui+V
-  - Gui+Sft+Z
+  - {t: ▽, type: trans}
+  - APP
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - KP 0
   - KP 1
   - KP 2
@@ -111,52 +111,52 @@ layers:
   - {t: ▽, type: trans}
   - {t: NavPad, h: toggle, type: held}
   Symbol:
-  - '~'
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - (
-  - )
-  - _
   - '`'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '!'
   - '['
   - ']'
   - '&'
-  - '|'
+  - ''''
   - ^
   - _
   - +
   - '|'
   - ':'
-  - BSPC
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '@'
+  - '{'
+  - '}'
   - (
   - )
-  - <
-  - '>'
   - '*'
   - '-'
   - '='
   - \
-  - ;
+  - {t: ▽, type: trans}
   - '"'
   - {t: ▽, type: trans}
   - '#'
-  - '{'
-  - '}'
+  - <
+  - '>'
   - $
   - '%'
   - '~'
   - /
-  - ','
-  - .
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '?'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
