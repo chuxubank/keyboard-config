@@ -116,21 +116,21 @@
         navigation_keypad_layer {
             display-name = "NavPad";
             bindings = <
-&trans    &trans    &trans    &trans    &trans    &trans           &trans     &kp KP_NLCK &kp KP_DIVIDE &kp KP_MULTIPLY &kp KP_MINUS &trans
-&kp PG_UP &kp HOME  &kp UP    &kp END   &kp DEL   &kp BSPC         &trans     &kp KP_N7   &kp KP_N8     &kp KP_N9       &kp KP_PLUS  &trans
-&trans    &kp LEFT  &kp DOWN  &kp RIGHT &kp PG_DN &kp K_APP        &kp KP_DOT &kp KP_N4   &kp KP_N5     &kp KP_N6       &kp KP_PLUS  &trans
-&trans    &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z))    &kp KP_N0  &kp KP_N1   &kp KP_N2     &kp KP_N3       &kp KP_ENTER &trans
-                              &trans    &trans    &trans           &kp RET    &trans      &tog NAV
+&trans    &trans   &trans    &trans    &trans  &trans      &trans     &kp KP_NLCK &kp KP_DIVIDE &kp KP_MULTIPLY &kp KP_MINUS &trans
+&kp PG_UP &kp HOME &kp UP    &kp END   &kp DEL &kp BSPC    &trans     &kp KP_N7   &kp KP_N8     &kp KP_N9       &kp KP_PLUS  &trans
+&kp PG_DN &kp LEFT &kp DOWN  &kp RIGHT &trans  &trans      &kp KP_DOT &kp KP_N4   &kp KP_N5     &kp KP_N6       &kp KP_PLUS  &trans
+&trans    &trans   &kp K_APP &trans    &trans  &trans      &kp KP_N0  &kp KP_N1   &kp KP_N2     &kp KP_N3       &kp KP_ENTER &trans
+                             &trans    &trans  &trans      &kp RET    &trans      &tog NAV
             >;
         };
 
         symbol_layer {
             display-name = "Symbol";
             bindings = <
-&kp TILDE &kp EXCL &kp AT   &kp HASH &kp DLLR &kp PRCNT    &kp CARET &kp AMPS  &kp STAR  &kp LPAR &kp RPAR  &kp UNDER
-&kp GRAVE &kp EXCL &kp LBKT &kp RBKT &kp AMPS &kp PIPE     &kp CARET &kp UNDER &kp PLUS  &kp PIPE &kp COLON &kp BSPC
-&trans    &kp AT   &kp LPAR &kp RPAR &kp LT   &kp GT       &kp STAR  &kp MINUS &kp EQUAL &kp BSLH &kp SEMI  &kp DQT
-&trans    &kp HASH &kp LBRC &kp RBRC &kp DLLR &kp PRCNT    &kp TILDE &kp FSLH  &kp COMMA &kp DOT  &kp QMARK &trans
+&kp GRAVE &trans   &trans   &trans   &trans   &trans       &trans    &trans    &trans    &trans   &trans    &trans
+&trans    &kp EXCL &kp LBKT &kp RBKT &kp AMPS &kp SQT      &kp CARET &kp UNDER &kp PLUS  &kp PIPE &kp COLON &trans
+&trans    &kp AT   &kp LBRC &kp RBRC &kp LPAR &kp RPAR     &kp STAR  &kp MINUS &kp EQUAL &kp BSLH &trans    &kp DQT
+&trans    &kp HASH &kp LT   &kp GT   &kp DLLR &kp PRCNT    &kp TILDE &kp FSLH  &trans    &trans   &kp QMARK &trans
                             &trans   &trans   &trans       &trans    &trans    &trans
             >;
         };
